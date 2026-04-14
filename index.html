@@ -1218,10 +1218,96 @@
 
         /* ═══════ MOTIVATION ═══════ */
         #motivation { background: var(--bg-secondary); }
-        .motivation-single { max-width: 700px; margin: 0 auto; }
-        .motivation-single h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
-        .motivation-single h3 span { color: var(--accent); }
-        .motivation-single p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+        .motivation-layout { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+
+        .motiv-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .motiv-block:hover { border-color: var(--border-light); }
+
+        .motiv-block::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+        }
+
+        .motiv-block.red::before { background: linear-gradient(to bottom, var(--scp-red), transparent); }
+        .motiv-block.gold::before { background: linear-gradient(to bottom, var(--accent), transparent); }
+        .motiv-block.green::before { background: linear-gradient(to bottom, var(--success), transparent); }
+        .motiv-block.accent::before { background: linear-gradient(to bottom, var(--scp-red), var(--accent)); }
+
+        .motiv-block h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .motiv-block h3 i { font-size: 0.85rem; }
+        .motiv-block h3 .red { color: var(--scp-red-bright); }
+        .motiv-block h3 .gold { color: var(--accent); }
+        .motiv-block h3 .green { color: var(--success); }
+
+        .motiv-block p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.8rem; line-height: 1.8; }
+        .motiv-block p:last-child { margin-bottom: 0; }
+
+        .motiv-block .highlight {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .motiv-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .motiv-value {
+            text-align: center;
+            padding: 1rem 0.6rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .motiv-value:hover { border-color: var(--border-light); transform: translateY(-2px); }
+
+        .motiv-value i { font-size: 1rem; margin-bottom: 0.4rem; display: block; }
+        .motiv-value .mv-title { font-size: 0.72rem; font-weight: 700; margin-bottom: 0.15rem; }
+        .motiv-value .mv-desc { font-size: 0.6rem; color: var(--text-muted); line-height: 1.4; }
+
+        .motiv-closing {
+            background: linear-gradient(135deg, var(--scp-red-glow), rgba(212,160,23,0.04));
+            border: 1px solid rgba(185,28,28,0.2);
+            border-radius: 8px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+        }
+
+        .motiv-closing p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.5rem; line-height: 1.8; }
+        .motiv-closing p:last-child { margin-bottom: 0; }
+
+        .motiv-closing .signature {
+            margin-top: 1.2rem;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--scp-red-bright);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
 
         /* ═══════ PARCOURS ═══════ */
         #parcours { background: var(--bg-primary); }
@@ -1310,6 +1396,9 @@
             .skills-grid, .why-me-grid { grid-template-columns: 1fr; }
             .parcours-grid { grid-template-columns: 1fr 1fr; }
             .medals-grid { grid-template-columns: 1fr; }
+            .motiv-values { grid-template-columns: 1fr; }
+            .motiv-block { padding: 1.5rem; }
+            .motiv-closing { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -1674,17 +1763,84 @@
                 <div class="divider"></div>
             </div>
 
-            <div class="motivation-single fade-in">
-                <h3>Pourquoi la <span>négociation</span> ?</h3>
-                <p>
-                    Parce que j'ai toujours préféré résoudre les choses par le dialogue. En tant que médecin, j'ai vu ce qui arrive quand on intervient trop tard. En tant que PM, j'ai vu des situations qui auraient pu être évitées avec les bons mots au bon moment.
-                </p>
-                <p>
-                    La cellule de négociation, c'est là où je serai le plus utile. J'ai les compétences, le vécu, et surtout la motivation. Je veux être celui qui trouve la sortie avant que ça dégénère.
-                </p>
-                <p>
-                    Je suis prêt à apprendre, à me former, et à donner le meilleur de moi-même. Cette candidature, c'est la suite logique de tout mon parcours à chez les AIT.
-                </p>
+            <div class="motivation-layout">
+
+                <!-- Bloc 1 : L'origine -->
+                <div class="motiv-block red contained fade-in">
+                    <h3><i class="fa-solid fa-heart-pulse red"></i> Ce qui m'a amené ici</h3>
+                    <p>
+                        Depuis mon intégration au sein de l'AIT, j'ai toujours privilégié le dialogue à l'escalade. Ce n'est pas une posture — c'est une conviction forgée par l'expérience. En tant que médecin, j'ai été confronté à des patients en détresse, parfois agressifs, parfois au bord de la rupture. Dans ces moments-là, <span class="highlight">chaque mot peut faire basculer la situation</span> — dans un sens comme dans l'autre. J'ai appris à choisir les bons.
+                    </p>
+                    <p>
+                        C'est cette réalité du terrain qui m'a fait prendre conscience d'une chose : la parole, quand elle est maîtrisée, est l'outil le plus puissant dont on dispose. Plus efficace qu'une intervention physique, plus durable qu'un ordre donné sous la contrainte. Et c'est exactement ce que la négociation représente à mes yeux.
+                    </p>
+                </div>
+
+                <!-- Bloc 2 : Le parcours PM -->
+                <div class="motiv-block gold contained fade-in">
+                    <h3><i class="fa-solid fa-shield-halved gold"></i> L'apport de la Police Militaire</h3>
+                    <p>
+                        Mes fonctions de PM m'ont plongé dans des contextes où la tension est permanente. Contrôles qui dégénèrent, individus récalcitrants, situations où la moindre erreur de communication peut tout faire basculer. Dans ces moments, j'ai développé des réflexes essentiels : <span class="highlight">rester calme quand tout le monde s'agite</span>, maintenir un échange constructif même face à l'hostilité, et surtout ne jamais perdre de vue l'objectif — résoudre la situation sans violence.
+                    </p>
+                    <p>
+                        J'ai appris à lire les comportements, à anticiper les réactions, à adapter mon ton et mes mots selon la personne en face de moi. Un suspect n'a pas les mêmes besoins qu'un civil en détresse. Un collègue sous pression ne réagit pas comme un individu en état de crise. Cette capacité d'adaptation, c'est le cœur du métier de négociateur.
+                    </p>
+                </div>
+
+                <!-- Bloc 3 : La convergence -->
+                <div class="motiv-block green contained fade-in">
+                    <h3><i class="fa-solid fa-arrows-to-dot green"></i> Pourquoi la négociation, pourquoi maintenant</h3>
+                    <p>
+                        La cellule de négociation représente l'aboutissement naturel de tout mon parcours. C'est le poste où mes deux spécialités cessent d'être parallèles et <span class="highlight">convergent enfin vers un même objectif</span>. Les compétences médicales — l'empathie, la lecture du stress, la gestion émotionnelle, la patience face à la souffrance — s'allient à mes compétences de PM — l'autorité calme, la maîtrise procédurale, le sang-froid opérationnel.
+                    </p>
+                    <p>
+                        Je ne vois pas la négociation comme une simple compétence supplémentaire à acquérir. Je la vois comme la discipline qui donne un sens à tout ce que j'ai appris jusqu'ici. Chaque situation de crise que j'ai gérée en médecine, chaque interpellation tendue en PM, chaque décision prise sous pression — tout cela m'a préparé, sans que je le sache, à ce rôle précis.
+                    </p>
+
+                    <div class="motiv-values">
+                        <div class="motiv-value">
+                            <i class="fa-solid fa-brain" style="color: var(--accent);"></i>
+                            <div class="mv-title">Empathie tactique</div>
+                            <div class="mv-desc">Comprendre l'autre pour mieux l'accompagner vers une issue</div>
+                        </div>
+                        <div class="motiv-value">
+                            <i class="fa-solid fa-snowflake" style="color: var(--scp-red-bright);"></i>
+                            <div class="mv-title">Sang-froid absolu</div>
+                            <div class="mv-desc">Plus la pression monte, plus la concentration s'aiguise</div>
+                        </div>
+                        <div class="motiv-value">
+                            <i class="fa-solid fa-comments" style="color: var(--success);"></i>
+                            <div class="mv-title">Communication adaptée</div>
+                            <div class="mv-desc">Chaque interlocuteur demande une approche différente</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloc 4 : Ce que je m'engage à faire -->
+                <div class="motiv-block accent contained fade-in">
+                    <h3><i class="fa-solid fa-file-signature gold"></i> Mon engagement concret</h3>
+                    <p>
+                        Je ne me contente pas de vouloir intégrer cette cellule — je m'y prépare activement et je m'engage sur des points précis. Je suis prêt à suivre <span class="highlight">toute formation complémentaire</span> nécessaire, qu'elle soit théorique ou pratique. Je m'engage à participer à chaque exercice de simulation, à chaque débriefing, à chaque opportunité d'apprentissage.
+                    </p>
+                    <p>
+                        Je suis également conscient que le rôle de négociateur exige une remise en question permanente. Chaque situation est différente, chaque individu est unique. Je m'engage à <span class="highlight">analyser mes interventions</span>, à tirer des leçons de chaque échange — qu'il soit réussi ou non — et à progresser continuellement.
+                    </p>
+                    <p>
+                        Au-delà des compétences techniques, c'est aussi une question de <span class="highlight">disponibilité et de dévouement</span>. La négociation ne se fait pas aux heures de bureau. Je suis prêt à intervenir quand il le faut, où il le faut, avec la rigueur et le professionnalisme que cette mission exige.
+                    </p>
+                </div>
+
+                <!-- Bloc closing -->
+                <div class="motiv-closing contained fade-in">
+                    <p>
+                        Cette candidature n'est pas un simple souhait. C'est l'expression d'un engagement profond, construit sur mes quelques semaines d'expérience et une conviction inébranlable : <span class="highlight">la parole bien placée sauve plus de vies que la force.</span>
+                    </p>
+                    <p>
+                        Je suis déterminé à le prouver sur le terrain. Chaque jour. Sans exception.
+                    </p>
+                    <div class="signature">— SGT. James Whitaker // AIT</div>
+                </div>
+
             </div>
         </div>
     </section>
