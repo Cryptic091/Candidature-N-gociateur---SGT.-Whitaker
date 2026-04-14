@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidature Négociateur — SGT. Whitaker</title>
+    <link rel="icon" type="image/png" href="AIT.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Share+Tech+Mono&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        :root {
+            --bg-deep: #080808;
+            --bg-primary: #0c0c0c;
+            --bg-secondary: #101010;
+            --bg-card: #161616;
+            --bg-card-hover: #1c1c1c;
+            --accent: #d4a017;
+            --accent-glow: rgba(212, 160, 23, 0.12);
+            --scp-red: #b91c1c;
+            --scp-red-bright: #dc2626;
+            --scp-red-glow: rgba(185, 28, 28, 0.12);
+            --text-primary: #d4d4d4;
+            --text-secondary: #858585;
+            --text-muted: #4a4a4a;
+            --border: #1f1f1f;
+            --border-light: #2e2e2e;
+            --success: #16a34a;
+            --mono: 'Share Tech Mono', monospace;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ═══════ BOOT SCREEN ═══════ */
+        .boot-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            animation: boot-fade 0.6s ease 3.5s forwards;
+        }
+
+        @keyframes boot-fade {
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        .boot-logo {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--scp-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: boot-pulse 1s ease infinite;
+        }
+
+        .boot-logo i { font-size: 2rem; color: var(--scp-red-bright); }
+
+        @keyframes boot-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(185, 28, 28, 0); }
+        }
+
+        .boot-text {
+            font-family: var(--mono);
+            color: var(--scp-red-bright);
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .boot-text .line1 { animation: type-line 0.8s steps(30) 0.3s both; overflow: hidden; white-space: nowrap; }
+        .boot-text .line2 { animation: type-line 0.6s steps(20) 1.2s both; overflow: hidden; white-space: nowrap; color: var(--accent); }
+        .boot-text .line3 { animation: type-line 0.5s steps(15) 2s both; overflow: hidden; white-space: nowrap; color: var(--success); }
+
+        @keyframes type-line {
+            from { max-width: 0; }
+            to { max-width: 500px; }
+        }
+
+        .boot-bar {
+            width: 200px;
+            height: 3px;
+            background: #1a1a1a;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .boot-bar .fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--scp-red), var(--accent));
+            animation: boot-load 2.5s ease 0.5s forwards;
+        }
+
+        @keyframes boot-load {
+            to { width: 100%; }
+        }
+
+        /* ═══════ SCANLINES OVERLAY ═══════ */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0, 0, 0, 0.03) 2px,
+                rgba(0, 0, 0, 0.03) 4px
+            );
+        }
+
+        /* ═══════ CLASSIFIED WATERMARK ═══════ */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-family: var(--mono);
+            font-size: 8rem;
+            font-weight: 700;
+            color: rgba(185, 28, 28, 0.025);
+            letter-spacing: 20px;
+            text-transform: uppercase;
+            pointer-events: none;
+            z-index: 1;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        /* ═══════ MUSIC PLAYER ═══════ */
+        .music-player {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 9001;
+            display: flex;
+            align-items: center;
+        }
+
+        .player-panel {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(22, 22, 22, 0.95);
+            border: 1px solid var(--border-light);
+            border-right: none;
+            border-radius: 28px 0 0 28px;
+            padding: 0;
+            opacity: 0;
+            max-width: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(20px);
+        }
+
+        .music-player.expanded .player-panel {
+            opacity: 1;
+            max-width: 220px;
+            padding: 0.5rem 0.5rem 0.5rem 1rem;
+        }
+
+        .player-panel .vol-icon { color: var(--accent); font-size: 0.7rem; flex-shrink: 0; }
+
+        .player-panel input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 90px;
+            height: 4px;
+            border-radius: 4px;
+            background: var(--border);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .player-panel input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(212, 160, 23, 0.4);
+        }
+
+        .player-panel input[type="range"]::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+        }
+
+        .player-panel .vol-value {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            min-width: 22px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--scp-red);
+            color: var(--scp-red-bright);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .music-player.expanded .music-btn { border-radius: 0 50% 50% 0; }
+        .music-btn:hover { background: var(--scp-red); color: #fff; transform: scale(1.05); }
+        .music-btn.playing { animation: pulse-glow 2s infinite; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(185,28,28,0.35), 0 4px 20px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 0 0 10px rgba(185,28,28,0), 0 4px 20px rgba(0,0,0,0.5); }
+        }
+
+        /* ═══════ SCP SEPARATORS ═══════ */
+        .scp-warning {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            height: 28px;
+            overflow: hidden;
+        }
+
+        .scp-warning .hazard-left,
+        .scp-warning .hazard-right {
+            flex: 1;
+            height: 100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                transparent 0px, transparent 8px,
+                rgba(212, 160, 23, 0.08) 8px, rgba(212, 160, 23, 0.08) 16px
+            );
+        }
+
+        .scp-warning .warn-text {
+            font-family: var(--mono);
+            font-size: 0.5rem;
+            color: var(--scp-red);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 0 1.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .scp-warning .warn-text .blink {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--scp-red);
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.15; }
+        }
+
+        /* ═══════ REDACTED TEXT ═══════ */
+        .redacted {
+            background: var(--scp-red-bright);
+            color: transparent;
+            padding: 0 0.3rem;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            user-select: none;
+            font-size: inherit;
+        }
+
+        .redacted:hover {
+            background: transparent;
+            color: var(--scp-red-bright);
+        }
+
+        /* ═══════ CLASSIFICATION TAG ═══════ */
+        .classif-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-family: var(--mono);
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            margin-left: 0.5rem;
+        }
+
+        .classif-tag.level-3 {
+            background: var(--scp-red-glow);
+            color: var(--scp-red-bright);
+            border: 1px solid rgba(185, 28, 28, 0.25);
+        }
+
+        .classif-tag.level-2 {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid rgba(212, 160, 23, 0.2);
+        }
+
+        /* ═══════ CONTAINMENT CORNERS ═══════ */
+        .contained {
+            position: relative;
+        }
+
+        .contained::before,
+        .contained::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: var(--scp-red);
+            border-style: solid;
+            opacity: 0.25;
+            transition: opacity 0.3s;
+        }
+
+        .contained::before {
+            top: -1px;
+            left: -1px;
+            border-width: 2px 0 0 2px;
+        }
+
+        .contained::after {
+            bottom: -1px;
+            right: -1px;
+            border-width: 0 2px 2px 0;
+        }
+
+        .contained:hover::before,
+        .contained:hover::after {
+            opacity: 0.6;
+        }
+
+        /* ═══════ NAVBAR ═══════ */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 8000;
+            background: rgba(8, 8, 8, 0.92);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-glow {
+            height: 2px;
+            background: linear-gradient(90deg, var(--scp-red), var(--accent), var(--scp-red));
+        }
+
+        nav .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 56px;
+        }
+
+        nav .logo {
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            color: var(--scp-red-bright);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        nav .logo .logo-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        nav .logo .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        nav .logo .classified {
+            color: var(--text-muted);
+            font-size: 0.48rem;
+            display: block;
+            letter-spacing: 4px;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 1.5rem; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a:hover { color: var(--accent); }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        nav a:hover::after { width: 100%; }
+
+        /* ═══════ HERO ═══════ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--bg-primary);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(185, 28, 28, 0.04) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 30%, rgba(212, 160, 23, 0.03) 0%, transparent 50%);
+        }
+
+        .hero-content { position: relative; z-index: 2; padding: 2rem; }
+
+        .scp-doc-header {
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease;
+            line-height: 2;
+        }
+
+        .scp-doc-header .doc-line {
+            display: block;
+        }
+
+        .scp-doc-header .doc-val {
+            color: var(--text-secondary);
+        }
+
+        .scp-doc-header .doc-val.red { color: var(--scp-red-bright); }
+        .scp-doc-header .doc-val.gold { color: var(--accent); }
+
+        .hero .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--scp-red-glow);
+            border: 1px solid rgba(185, 28, 28, 0.35);
+            padding: 0.4rem 1.3rem;
+            border-radius: 3px;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--scp-red-bright);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 0.8s ease 0.2s both;
+        }
+
+        .hero .badge i { animation: pulse-dot 1.5s infinite; }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .first-name { color: var(--text-primary); }
+        .hero h1 .last-name { color: var(--accent); display: block; animation: glitch 4s infinite; }
+
+        @keyframes glitch {
+            0%, 95%, 100% { text-shadow: none; transform: translate(0); }
+            96% { text-shadow: -2px 0 var(--scp-red); transform: translate(2px, 0); }
+            97% { text-shadow: 2px 0 var(--accent); transform: translate(-1px, 1px); }
+            98% { text-shadow: -1px 0 var(--scp-red); transform: translate(1px, -1px); }
+            99% { text-shadow: none; transform: translate(0); }
+        }
+
+        .hero .subtitle {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .hero .rank {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--scp-red);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero .cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.5s both;
+        }
+
+        .btn {
+            padding: 0.7rem 1.6rem;
+            border-radius: 3px;
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary { background: var(--scp-red); color: #fff; }
+        .btn-primary:hover { background: var(--scp-red-bright); transform: translateY(-2px); box-shadow: 0 6px 25px rgba(185,28,28,0.3); }
+
+        .btn-outline { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(212,160,23,0.3); }
+        .btn-outline:hover { background: rgba(212,160,23,0.12); border-color: var(--accent); transform: translateY(-2px); }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-muted);
+            font-family: var(--mono);
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .scroll-indicator .line {
+            width: 1px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--scp-red), transparent);
+            animation: scroll-line 2s ease infinite;
+        }
+
+        @keyframes scroll-line {
+            0% { transform: scaleY(0); transform-origin: top; }
+            50% { transform: scaleY(1); transform-origin: top; }
+            51% { transform: scaleY(1); transform-origin: bottom; }
+            100% { transform: scaleY(0); transform-origin: bottom; }
+        }
+
+        /* ═══════ CLEARANCE BAR ═══════ */
+        .clearance-bar {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 0.6rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            font-family: var(--mono);
+            font-size: 0.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .clearance-bar .cl-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .clearance-bar .cl-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+        }
+
+        .clearance-bar .cl-dot.red { background: var(--scp-red); animation: pulse-dot 1.5s infinite; }
+        .clearance-bar .cl-dot.gold { background: var(--accent); }
+        .clearance-bar .cl-dot.green { background: var(--success); }
+
+        /* ═══════ SECTIONS ═══════ */
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+
+        .section-header .label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--scp-red);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            font-size: 0.82rem;
+        }
+
+        .divider {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--scp-red), var(--accent));
+            margin: 0.9rem auto 0;
+        }
+
+        /* ═══════ PROFIL ═══════ */
+        #profil { background: var(--bg-secondary); }
+
+        .profile-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* — Top card: identity hero — */
+        .profile-hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--scp-red), var(--accent), var(--scp-red));
+            background-size: 200% 100%;
+            animation: gradient-slide 4s linear infinite;
+        }
+
+        @keyframes gradient-slide {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .profile-hero-inner {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 2.5rem 3rem;
+            position: relative;
+        }
+
+        .profile-hero-inner::after {
+            content: 'CLASSIFIÉ';
+            position: absolute;
+            top: 1.2rem;
+            right: 1.5rem;
+            font-family: var(--mono);
+            font-size: 0.45rem;
+            letter-spacing: 4px;
+            color: var(--scp-red);
+            opacity: 0.4;
+            border: 1px solid rgba(185,28,28,0.2);
+            padding: 0.15rem 0.5rem;
+            border-radius: 2px;
+        }
+
+        /* Avatar ring */
+        .profile-avatar-wrap {
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .profile-avatar-ring {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(var(--scp-red), var(--accent), var(--scp-red-bright), var(--accent), var(--scp-red));
+            animation: ring-spin 6s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes ring-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-avatar {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-status {
+            position: absolute;
+            bottom: 6px;
+            right: 6px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--success);
+            border: 3px solid var(--bg-card);
+            animation: pulse-dot 1.5s infinite;
+            z-index: 2;
+        }
+
+        /* Identity info */
+        .profile-identity { flex: 1; }
+
+        .profile-identity .id-tag {
+            font-family: var(--mono);
+            font-size: 0.5rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-identity h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.15rem;
+            line-height: 1.2;
+        }
+
+        .profile-identity h3 .accent { color: var(--accent); }
+
+        .profile-identity .rank-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-glow);
+            color: var(--accent);
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(212,160,23,0.15);
+        }
+
+        .rank-tag img { height: 16px; width: auto; border-radius: 2px; }
+
+        .profile-stats {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .profile-stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 80px;
+            padding: 0.6rem 0.8rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .profile-stat:hover { border-color: var(--border-light); background: rgba(255,255,255,0.04); }
+
+        .profile-stat .stat-value {
+            font-family: var(--mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-stat .stat-value.red { color: var(--scp-red-bright); }
+        .profile-stat .stat-value.gold { color: var(--accent); }
+        .profile-stat .stat-value.green { color: var(--success); }
+
+        .profile-stat .stat-label {
+            font-family: var(--mono);
+            font-size: 0.45rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* — Bottom row: details + bio — */
+        .profile-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Info card */
+        .profile-info-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-info-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: linear-gradient(to bottom, var(--scp-red), transparent);
+        }
+
+        .profile-info-card h4 {
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .profile-info-card h4 i { color: var(--scp-red); font-size: 0.65rem; }
+
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.65rem 0.9rem;
+            background: rgba(255,255,255,0.015);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .info-list li:hover { border-color: var(--border-light); transform: translateX(4px); background: rgba(255,255,255,0.03); }
+
+        .info-list .icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            flex-shrink: 0;
+        }
+
+        .icon-gold { background: var(--accent-glow); color: var(--accent); }
+        .icon-red { background: var(--scp-red-glow); color: var(--scp-red-bright); }
+        .icon-green { background: rgba(22,163,74,0.1); color: var(--success); }
+        .icon-muted { background: rgba(255,255,255,0.04); color: var(--text-secondary); }
+
+        .info-list .info-text .label { font-family: var(--mono); font-size: 0.5rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; }
+        .info-list .info-text .value { font-weight: 600; font-size: 0.82rem; }
+
+        /* Bio card */
+        .bio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .bio-card h4 {
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bio-card h4 i { color: var(--accent); font-size: 0.65rem; }
+
+        .bio-card p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.85rem; line-height: 1.7; }
+
+        .quote-block {
+            background: linear-gradient(135deg, var(--scp-red-glow), rgba(212,160,23,0.04));
+            border-left: 3px solid var(--scp-red);
+            padding: 1rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 1.2rem;
+            position: relative;
+        }
+
+        .quote-block::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--scp-red);
+            opacity: 0.15;
+            position: absolute;
+            top: -0.3rem;
+            left: 0.6rem;
+            line-height: 1;
+        }
+
+        .quote-block p { font-style: italic; color: var(--text-secondary); font-size: 0.85rem; margin: 0; padding-left: 0.3rem; }
+        .quote-block cite { display: block; margin-top: 0.45rem; font-size: 0.68rem; color: var(--scp-red-bright); font-style: normal; font-weight: 600; padding-left: 0.3rem; }
+
+        /* — Distinctions card — */
+        .distinctions-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .distinctions-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+        }
+
+        .distinctions-card h4 {
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            color: var(--text-muted);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .distinctions-card h4 i { color: var(--accent); font-size: 0.65rem; }
+
+        .medals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .medal-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: rgba(255,255,255,0.015);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .medal-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, var(--accent-glow), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .medal-item:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.03);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .medal-item:hover::after { opacity: 1; }
+
+        .medal-icon-wrap {
+            position: relative;
+            z-index: 1;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.9rem;
+            font-size: 1.4rem;
+            transition: all 0.4s;
+        }
+
+        .medal-item:hover .medal-icon-wrap { transform: scale(1.1); }
+
+        .medal-icon-wrap.military {
+            background: linear-gradient(135deg, rgba(185,28,28,0.15), rgba(185,28,28,0.05));
+            color: var(--scp-red-bright);
+            box-shadow: 0 0 20px rgba(185,28,28,0.1);
+        }
+
+        .medal-icon-wrap.work {
+            background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(212,160,23,0.05));
+            color: var(--accent);
+            box-shadow: 0 0 20px rgba(212,160,23,0.1);
+        }
+
+        .medal-icon-wrap.medical {
+            background: linear-gradient(135deg, rgba(22,163,74,0.15), rgba(22,163,74,0.05));
+            color: var(--success);
+            box-shadow: 0 0 20px rgba(22,163,74,0.1);
+        }
+
+        .medal-name {
+            font-size: 0.82rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .medal-desc {
+            font-size: 0.68rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            position: relative;
+            z-index: 1;
+            max-width: 220px;
+        }
+
+        .medal-ribbon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-family: var(--mono);
+            font-size: 0.45rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            margin-top: 0.7rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .medal-ribbon.military { background: var(--scp-red-glow); color: var(--scp-red-bright); border: 1px solid rgba(185,28,28,0.2); }
+        .medal-ribbon.work { background: var(--accent-glow); color: var(--accent); border: 1px solid rgba(212,160,23,0.2); }
+        .medal-ribbon.medical { background: rgba(22,163,74,0.1); color: var(--success); border: 1px solid rgba(22,163,74,0.2); }
+
+        /* ═══════ COMPÉTENCES ═══════ */
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-card:hover { transform: translateY(-3px); border-color: var(--border-light); background: var(--bg-card-hover); }
+
+        .skill-card .skill-icon { width: 44px; height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.8rem; font-size: 1rem; }
+        .skill-card h4 { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .skill-card p { font-size: 0.72rem; color: var(--text-secondary); line-height: 1.5; }
+
+        .skill-bar { width: 100%; height: 2px; background: var(--border); border-radius: 2px; margin-top: 0.8rem; overflow: hidden; }
+        .skill-bar .fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--scp-red), var(--accent)); }
+
+        /* ═══════ POURQUOI MOI ═══════ */
+        #pourquoi { background: var(--bg-secondary); }
+        .why-me-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.75rem 1.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card::after { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; transition: height 0.4s; }
+        .why-card:hover::after { height: 100%; }
+        .why-card:hover { transform: translateY(-3px); background: var(--bg-card-hover); }
+
+        .why-card.gold::after { background: var(--accent); }
+        .why-card.red::after { background: var(--scp-red); }
+        .why-card.green::after { background: var(--success); }
+        .why-card.muted::after { background: var(--text-secondary); }
+
+        .why-card .why-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; margin-bottom: 1rem; }
+        .why-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; }
+        .why-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+
+        /* ═══════ NÉGOCIATEUR ═══════ */
+        #negociateur { background: var(--bg-secondary); }
+        .nego-simple { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+        .nego-intro h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.3; }
+        .nego-intro h3 span { color: var(--scp-red-bright); }
+        .nego-intro p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.7rem; }
+
+        .nego-points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+        .nego-points li { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; background: var(--bg-card); border-radius: 5px; border: 1px solid var(--border); transition: all 0.3s; font-size: 0.82rem; }
+        .nego-points li:hover { border-color: var(--scp-red); transform: translateX(4px); background: var(--bg-card-hover); }
+        .nego-points li i { color: var(--scp-red-bright); font-size: 0.72rem; width: 16px; text-align: center; flex-shrink: 0; }
+
+        /* ═══════ MOTIVATION ═══════ */
+        #motivation { background: var(--bg-secondary); }
+        .motivation-single { max-width: 700px; margin: 0 auto; }
+        .motivation-single h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
+        .motivation-single h3 span { color: var(--accent); }
+        .motivation-single p { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 0.8rem; }
+
+        /* ═══════ PARCOURS ═══════ */
+        #parcours { background: var(--bg-primary); }
+
+        .parcours-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+
+        .parcours-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1.5rem 0.8rem 1.25rem;
+            text-align: center;
+            transition: all 0.4s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .parcours-step::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; opacity: 0; transition: opacity 0.3s; }
+        .parcours-step:hover::before { opacity: 1; }
+        .parcours-step:hover { transform: translateY(-5px); background: var(--bg-card-hover); border-color: var(--border-light); }
+
+        .parcours-step:nth-child(1)::before { background: var(--scp-red); }
+        .parcours-step:nth-child(2)::before { background: var(--success); }
+        .parcours-step:nth-child(3)::before { background: var(--accent); }
+        .parcours-step:nth-child(4)::before { background: var(--accent); }
+        .parcours-step:nth-child(5)::before { background: linear-gradient(90deg, var(--scp-red), var(--accent)); }
+
+        .step-number { font-family: var(--mono); font-size: 1.8rem; font-weight: 700; line-height: 1; margin-bottom: 0.6rem; }
+        .parcours-step:nth-child(1) .step-number { color: var(--scp-red); }
+        .parcours-step:nth-child(2) .step-number { color: var(--success); }
+        .parcours-step:nth-child(3) .step-number { color: var(--accent); }
+        .parcours-step:nth-child(4) .step-number { color: var(--accent); }
+        .parcours-step:nth-child(5) .step-number { color: var(--scp-red-bright); }
+
+        .step-icon { font-size: 1.1rem; margin-bottom: 0.6rem; color: var(--text-muted); transition: color 0.3s; }
+        .parcours-step:hover .step-icon { color: var(--text-secondary); }
+        .step-title { font-size: 0.72rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .step-desc { font-size: 0.62rem; color: var(--text-muted); line-height: 1.4; }
+
+        /* ═══════ FOOTER ═══════ */
+        footer {
+            background: var(--bg-deep);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer .footer-brand { font-family: var(--mono); font-size: 0.8rem; color: var(--scp-red-bright); letter-spacing: 4px; margin-bottom: 0.3rem; }
+        footer p { color: var(--text-muted); font-size: 0.6rem; font-family: var(--mono); letter-spacing: 1px; }
+        footer .status { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.6rem; font-family: var(--mono); font-size: 0.55rem; color: var(--success); letter-spacing: 2px; }
+        footer .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--success); animation: pulse-dot 1.5s infinite; }
+
+        .footer-scp {
+            margin-top: 1rem;
+            font-family: var(--mono);
+            font-size: 0.45rem;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            opacity: 0.5;
+        }
+
+        /* ═══════ ANIMATIONS ═══════ */
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { opacity: 0; transform: translateY(18px); transition: all 0.6s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ═══════ RESPONSIVE ═══════ */
+        @media (max-width: 900px) { .parcours-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 768px) {
+            .profile-bottom, .nego-simple { grid-template-columns: 1fr; }
+            .profile-hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; padding: 2rem 1.5rem; }
+            .profile-hero-inner::after { top: 0.8rem; right: 0.8rem; }
+            .profile-identity { display: flex; flex-direction: column; align-items: center; }
+            .profile-stats { flex-wrap: wrap; justify-content: center; }
+            .skills-grid, .why-me-grid { grid-template-columns: 1fr 1fr; }
+            .parcours-grid { grid-template-columns: repeat(2, 1fr); }
+            nav ul { gap: 0.5rem; }
+            nav a { font-size: 0.48rem; letter-spacing: 1px; }
+            .music-player.expanded .player-panel { max-width: 140px; }
+            .clearance-bar { flex-wrap: wrap; gap: 0.75rem; }
+            .watermark { font-size: 4rem; }
+            .boot-screen { display: none; }
+        }
+        @media (max-width: 480px) {
+            .skills-grid, .why-me-grid { grid-template-columns: 1fr; }
+            .parcours-grid { grid-template-columns: 1fr 1fr; }
+            .medals-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ BOOT SCREEN ═══ -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="boot-text">
+            <div class="line1">Connexion au réseau sécurisé AIT...</div>
+            <div class="line2">Vérification habilitation niveau 3...</div>
+            <div class="line3">Accès autorisé — Bienvenue SGT. Whitaker</div>
+        </div>
+        <div class="boot-bar"><div class="fill"></div></div>
+    </div>
+
+    <!-- ═══ WATERMARK ═══ -->
+    <div class="watermark">CLASSIFIÉ</div>
+
+    <!-- ═══ YT PLAYER ═══ -->
+    <div id="yt-player" style="position:fixed;top:-9999px;left:-9999px;"></div>
+
+    <!-- ═══ MUSIC PLAYER ═══ -->
+    <div class="music-player" id="musicPlayer">
+        <div class="player-panel">
+            <i class="fa-solid fa-volume-low vol-icon" id="volIcon"></i>
+            <input type="range" id="volumeSlider" min="0" max="100" value="30">
+            <span class="vol-value" id="volDisplay">30</span>
+        </div>
+        <button class="music-btn" id="musicBtn" title="Musique">
+            <i class="fa-solid fa-play" id="musicIcon"></i>
+        </button>
+    </div>
+
+    <!-- ═══ NAVBAR ═══ -->
+    <nav>
+        <div class="nav-glow"></div>
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon"><img src="AIT.png" alt="AIT Logo"></div>
+                <div>
+                    AIT // NÉGOCIATION
+                    <span class="classified">Document classifié — Niveau 3</span>
+                </div>
+            </div>
+            <ul>
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#pourquoi">Pourquoi moi</a></li>
+                <li><a href="#negociateur">Négociateur</a></li>
+                <li><a href="#motivation">Motivation</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="scp-doc-header">
+                <span class="doc-line">DOSSIER N° <span class="doc-val red">AIT-2026-NGO-0041</span></span>
+                <span class="doc-line">CLASSE : <span class="doc-val gold">CANDIDATURE ACTIVE</span> // HABILITATION : <span class="doc-val red">NIVEAU 3</span></span>
+                <span class="doc-line">STATUT : <span class="doc-val" style="color: var(--success);">EN COURS DE TRAITEMENT</span></span>
+            </div>
+            <div class="badge"><i class="fa-solid fa-lock"></i> Accès restreint — Personnel autorisé</div>
+            <h1>
+                <span class="first-name">James</span>
+                <span class="last-name">Whitaker</span>
+            </h1>
+            <p class="subtitle">Sergent AIT — Médecin & Police Militaire</p>
+            <p class="rank">[ Cellule de Négociation ]</p>
+            <div class="cta-group">
+                <a href="#motivation" class="btn btn-primary"><i class="fa-solid fa-file-lines"></i> Ma motivation</a>
+                <a href="#profil" class="btn btn-outline"><i class="fa-solid fa-user"></i> Mon profil</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Défiler</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <!-- ═══ CLEARANCE BAR ═══ -->
+    <div class="clearance-bar">
+        <div class="cl-item"><div class="cl-dot red"></div> Réseau sécurisé</div>
+        <div class="cl-item"><div class="cl-dot gold"></div> Habilitation vérifiée</div>
+        <div class="cl-item"><div class="cl-dot green"></div> Connexion chiffrée</div>
+    </div>
+
+    <!-- ═══ PROFIL ═══ -->
+    <section id="profil">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Identité du sujet</p>
+                <h2>Profil du Candidat <span class="classif-tag level-3">Niveau 3</span></h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="profile-layout">
+                <!-- Hero identity card -->
+                <div class="profile-hero-card contained fade-in">
+                    <div class="profile-hero-inner">
+                        <div class="profile-avatar-wrap">
+                            <div class="profile-avatar-ring">
+                                <div class="profile-avatar">
+                                    <img src="https://static.wixstatic.com/media/7a4689_8a9f5ec0dce748d8887d8a6fb250849b~mv2.png/v1/fill/w_164,h_215,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1%20trait%20blanc.png" alt="James Whitaker">
+                                </div>
+                            </div>
+                            <div class="avatar-status"></div>
+                        </div>
+
+                        <div class="profile-identity">
+                            <div class="id-tag">DOSSIER N° AIT-2026-NGO-0041</div>
+                            <h3>James <span class="accent">Whitaker</span></h3>
+                            <div class="rank-tag">
+                                <img src="https://i.imgur.com/RaPLTpE.png" alt="Grade Sergent" onerror="this.style.display='none'">
+                                Sergent AIT
+                            </div>
+                            <div class="profile-stats">
+                                <div class="profile-stat">
+                                    <span class="stat-value gold">SGT</span>
+                                    <span class="stat-label">Grade</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <span class="stat-value red">28</span>
+                                    <span class="stat-label">Âge</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <span class="stat-value green">2</span>
+                                    <span class="stat-label">Spécialités</span>
+                                </div>
+                                <div class="profile-stat">
+                                    <span class="stat-value gold">3</span>
+                                    <span class="stat-label">Habilitation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details row -->
+                <div class="profile-bottom">
+                    <div class="profile-info-card contained fade-in">
+                        <h4><i class="fa-solid fa-fingerprint"></i> Fiche signalétique</h4>
+                        <ul class="info-list">
+                            <li>
+                                <div class="icon icon-gold" style="padding:0;overflow:hidden;">
+                                    <img src="https://static.wixstatic.com/media/7a4689_8a9f5ec0dce748d8887d8a6fb250849b~mv2.png/v1/fill/w_164,h_215,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1%20trait%20blanc.png" alt="Grade" style="width:100%;height:100%;object-fit:cover;">
+                                </div>
+                                <div class="info-text">
+                                    <div class="label">Grade</div>
+                                    <div class="value">Sergent</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon icon-muted"><i class="fa-solid fa-user"></i></div>
+                                <div class="info-text">
+                                    <div class="label">Âge</div>
+                                    <div class="value">28 ans</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon icon-green"><i class="fa-solid fa-briefcase-medical"></i></div>
+                                <div class="info-text">
+                                    <div class="label">Spécialité 1</div>
+                                    <div class="value">Médecin</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon icon-red"><i class="fa-solid fa-shield-halved"></i></div>
+                                <div class="info-text">
+                                    <div class="label">Spécialité 2</div>
+                                    <div class="value">Police Militaire</div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bio-card contained fade-in">
+                        <h4><i class="fa-solid fa-file-lines"></i> Présentation</h4>
+                        <p>
+                            James Whitaker, 28 ans, Sergent AIT. Médecin et Police Militaire. Un parcours qui m'a appris à garder mon calme dans les moments où ça compte vraiment, et à lire les situations avant qu'elles dégénèrent.
+                        </p>
+                        <p>
+                            En médecine, j'ai appris l'écoute et la gestion du stress. En PM, j'ai appris à gérer la tension et à communiquer même quand la situation est compliquée. Anciennement affecté à <span class="redacted">données expurgées</span> pendant <span class="redacted">██ mois</span>.
+                        </p>
+                        <div class="quote-block">
+                            <p>« Le meilleur négociateur, c'est celui qui sait écouter avant de parler. »</p>
+                            <cite>— J. Whitaker</cite>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Distinctions -->
+                <div class="distinctions-card contained fade-in">
+                    <h4><i class="fa-solid fa-award"></i> Distinctions & Médailles</h4>
+                    <div class="medals-grid">
+                        <div class="medal-item">
+                            <div class="medal-icon-wrap military">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+                            <div class="medal-name">Médaille Militaire</div>
+                            <div class="medal-desc">Médaille pour les soldats réalisant une mission de grâce, minutieuse et parfaite.</div>
+                            <div class="medal-ribbon military"><i class="fa-solid fa-star"></i> Honneur & Patrie</div>
+                        </div>
+                        <div class="medal-item">
+                            <div class="medal-icon-wrap work">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <div class="medal-name">Médaillon du Travail</div>
+                            <div class="medal-desc">Ce médaillon est remis à un AIT présentant des rapports journaliers réguliers et bien présentés.</div>
+                            <div class="medal-ribbon work"><i class="fa-solid fa-star"></i> Mérite professionnel</div>
+                        </div>
+                        <div class="medal-item">
+                            <div class="medal-icon-wrap medical">
+                                <i class="fa-solid fa-staff-snake"></i>
+                            </div>
+                            <div class="medal-name">Distinction des Médecins</div>
+                            <div class="medal-desc">Distinctions remises à des spécialistes dévoués et excellents.</div>
+                            <div class="medal-ribbon medical"><i class="fa-solid fa-star"></i> Excellence médicale</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ WARNING SEPARATOR ═══ -->
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Document classifié — Diffusion restreinte <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ COMPÉTENCES ═══ -->
+    <section id="competences">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Évaluation des capacités</p>
+                <h2>Compétences <span class="classif-tag level-2">Évalué</span></h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card contained fade-in">
+                    <div class="skill-icon icon-gold"><i class="fa-solid fa-comments"></i></div>
+                    <h4>Communication de crise</h4>
+                    <p>Dialogue en situation tendue, désescalade, gestion de l'agressivité verbale.</p>
+                    <div class="skill-bar"><div class="fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-card contained fade-in">
+                    <div class="skill-icon icon-green"><i class="fa-solid fa-kit-medical"></i></div>
+                    <h4>Médecine de terrain</h4>
+                    <p>Premiers secours, soins tactiques, prise en charge en situation critique.</p>
+                    <div class="skill-bar"><div class="fill" style="width: 95%"></div></div>
+                </div>
+                <div class="skill-card contained fade-in">
+                    <div class="skill-icon icon-red"><i class="fa-solid fa-crosshairs"></i></div>
+                    <h4>Police militaire</h4>
+                    <p>Maintien de l'ordre, interpellations, gestion de situations conflictuelles.</p>
+                    <div class="skill-bar"><div class="fill" style="width: 88%"></div></div>
+                </div>
+                <div class="skill-card contained fade-in">
+                    <div class="skill-icon icon-gold"><i class="fa-solid fa-snowflake"></i></div>
+                    <h4>Sang-froid</h4>
+                    <p>Garder la tête froide en toutes circonstances, même sous forte pression.</p>
+                    <div class="skill-bar"><div class="fill" style="width: 92%"></div></div>
+                </div>
+                <div class="skill-card contained fade-in">
+                    <div class="skill-icon icon-muted"><i class="fa-solid fa-people-group"></i></div>
+                    <h4>Travail d'équipe</h4>
+                    <p>Coordination avec les unités, communication fluide, esprit collectif.</p>
+                    <div class="skill-bar"><div class="fill" style="width: 87%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Analyse comportementale — Résultats <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ POURQUOI MOI ═══ -->
+    <section id="pourquoi">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Argumentation</p>
+                <h2>Pourquoi moi et pas un autre ?</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="why-me-grid">
+                <div class="why-card gold contained fade-in">
+                    <div class="why-icon icon-gold"><i class="fa-solid fa-fingerprint"></i></div>
+                    <h4>Une double spécialisation unique</h4>
+                    <p>La combinaison Médecin et Police Militaire offre une compréhension globale des situations de crise — à la fois sur le plan humain et opérationnel. Ce profil polyvalent constitue un atout stratégique pour la cellule de négociation.</p>
+                </div>
+                <div class="why-card green contained fade-in">
+                    <div class="why-icon icon-green"><i class="fa-solid fa-puzzle-piece"></i></div>
+                    <h4>Des compétences opérationnelles éprouvées</h4>
+                    <p>Maîtrise des procédures, connaissance approfondie du terrain et capacité d'adaptation à tout type d'interlocuteur. Un socle solide pour intervenir efficacement dans des contextes sensibles et imprévisibles.</p>
+                </div>
+                <div class="why-card muted contained fade-in">
+                    <div class="why-icon icon-muted"><i class="fa-solid fa-bolt"></i></div>
+                    <h4>Une résistance confirmée à la pression</h4>
+                    <p>Interventions de police militaire, urgences médicales critiques — autant de situations à haute intensité qui ont forgé un sang-froid opérationnel. La pression n'altère pas mes capacités, elle les renforce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Évaluation psychologique — Confidentiel <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ NÉGOCIATEUR ═══ -->
+    <section id="negociateur">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Évaluation — Aptitude</p>
+                <h2>Ce qui ferait de moi un bon négociateur</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="nego-simple">
+                <div class="nego-intro fade-in">
+                    <h3>Mon <span>sang-froid</span>.</h3>
+                    <p>
+                        Quand une situation dérape, je reste calme. C'est pas un effort, c'est ma manière de fonctionner. Et c'est exactement ce qu'il faut face à quelqu'un qui est au bout du rouleau.
+                    </p>
+                    <p>
+                        Un négociateur qui perd ses moyens, c'est une situation qui empire. Moi, plus c'est tendu, plus je suis concentré.
+                    </p>
+                </div>
+
+                <ul class="nego-points fade-in">
+                    <li><i class="fa-solid fa-snowflake"></i> Je garde la tête froide, peu importe la situation</li>
+                    <li><i class="fa-solid fa-chess"></i> Je réfléchis avant d'agir, même sous pression</li>
+                    <li><i class="fa-solid fa-ear-listen"></i> J'écoute les détails importants</li>
+                    <li><i class="fa-solid fa-comment-dots"></i> J'adapte ma façon de parler selon la personne en face</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Lettre de motivation — Pièce jointe <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ MOTIVATION ═══ -->
+    <section id="motivation">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Engagement personnel</p>
+                <h2>Motivation <span class="classif-tag level-3">Confidentiel</span></h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="motivation-single fade-in">
+                <h3>Pourquoi la <span>négociation</span> ?</h3>
+                <p>
+                    Parce que j'ai toujours préféré résoudre les choses par le dialogue. En tant que médecin, j'ai vu ce qui arrive quand on intervient trop tard. En tant que PM, j'ai vu des situations qui auraient pu être évitées avec les bons mots au bon moment.
+                </p>
+                <p>
+                    La cellule de négociation, c'est là où je serai le plus utile. J'ai les compétences, le vécu, et surtout la motivation. Je veux être celui qui trouve la sortie avant que ça dégénère.
+                </p>
+                <p>
+                    Je suis prêt à apprendre, à me former, et à donner le meilleur de moi-même. Cette candidature, c'est la suite logique de tout mon parcours à chez les AIT.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Historique de service — Dossier personnel <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ PARCOURS ═══ -->
+    <section id="parcours">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p class="label">// Historique de service</p>
+                <h2>Parcours AIT <span class="classif-tag level-2">Vérifié</span></h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="parcours-grid fade-in">
+                <div class="parcours-step contained">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="fa-solid fa-door-open"></i></div>
+                    <div class="step-title">Recrutement AIT</div>
+                    <div class="step-desc">Intégration, formation de base, découverte du terrain</div>
+                </div>
+                <div class="parcours-step contained">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <div class="step-title">Formation Médecin</div>
+                    <div class="step-desc">Spécialisation médicale, soins tactiques, urgences terrain</div>
+                </div>
+                <div class="parcours-step contained">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="step-title">Formation PM</div>
+                    <div class="step-desc">Police militaire, maintien de l'ordre, gestion de conflits</div>
+                </div>
+                <div class="parcours-step contained">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="fa-solid fa-chevrons-up"></i></div>
+                    <div class="step-title">Grade Sergent</div>
+                    <div class="step-desc">Promotion, responsabilités accrues, encadrement</div>
+                </div>
+                <div class="parcours-step contained">
+                    <div class="step-number">05</div>
+                    <div class="step-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="step-title">Candidature Négo</div>
+                    <div class="step-desc">Aujourd'hui — prêt pour la cellule de négociation</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BOTTOM STRIPE ═══ -->
+    <div class="scp-warning">
+        <div class="hazard-left"></div>
+        <div class="warn-text"><div class="blink"></div> Fin du document <div class="blink"></div></div>
+        <div class="hazard-right"></div>
+    </div>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <div class="footer-brand">SGT. JAMES WHITAKER</div>
+        <p>AIT // Candidature Cellule de Négociation</p>
+        <div class="status">Candidature active</div>
+        <div class="footer-scp">Ce document est la propriété de l'AIT — Toute reproduction non autorisée est interdite — Dossier AIT-2026-NGO-0041</div>
+    </footer>
+
+    <!-- ═══ YOUTUBE API + SCRIPTS ═══ -->
+    <script>
+        // Anti-copy protection
+        document.addEventListener('copy', e => e.preventDefault());
+        document.addEventListener('cut', e => e.preventDefault());
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && (e.key === 'c' || e.key === 'x' || e.key === 'a' || e.key === 'u' || e.key === 's')) {
+                e.preventDefault();
+            }
+        });
+
+        // Boot screen removal
+        setTimeout(() => {
+            const boot = document.getElementById('bootScreen');
+            if (boot) boot.style.pointerEvents = 'none';
+        }, 4200);
+
+        // YouTube API
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+
+        var ytPlayer = null;
+        var ytReady = false;
+
+        const musicBtn = document.getElementById('musicBtn');
+        const musicIcon = document.getElementById('musicIcon');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volDisplay = document.getElementById('volDisplay');
+        const volIcon = document.getElementById('volIcon');
+        const musicPlayer = document.getElementById('musicPlayer');
+        let playing = false;
+
+        function startMusic() {
+            if (!ytReady || playing) return;
+            ytPlayer.playVideo();
+            musicIcon.className = 'fa-solid fa-pause';
+            musicBtn.classList.add('playing');
+            musicPlayer.classList.add('expanded');
+            playing = true;
+        }
+
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('yt-player', {
+                height: '1',
+                width: '1',
+                videoId: 'YJaeH8ffl_M',
+                playerVars: { autoplay: 1, loop: 1, playlist: 'YJaeH8ffl_M', controls: 0 },
+                events: {
+                    onReady: function(e) {
+                        ytReady = true;
+                        e.target.setVolume(30);
+                        startMusic();
+                    }
+                }
+            });
+        }
+
+        // Browsers block autoplay without user interaction, so start on first click/scroll/key
+        function autoplayOnInteraction() {
+            startMusic();
+            document.removeEventListener('click', autoplayOnInteraction);
+            document.removeEventListener('scroll', autoplayOnInteraction);
+            document.removeEventListener('keydown', autoplayOnInteraction);
+            document.removeEventListener('touchstart', autoplayOnInteraction);
+        }
+        document.addEventListener('click', autoplayOnInteraction);
+        document.addEventListener('scroll', autoplayOnInteraction);
+        document.addEventListener('keydown', autoplayOnInteraction);
+        document.addEventListener('touchstart', autoplayOnInteraction);
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const t = document.querySelector(link.getAttribute('href'));
+                if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Nav shadow
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').style.boxShadow =
+                window.scrollY > 80 ? '0 4px 25px rgba(0,0,0,0.5)' : 'none';
+        });
+
+        // Music controls
+        musicBtn.addEventListener('mouseenter', () => musicPlayer.classList.add('expanded'));
+        musicPlayer.addEventListener('mouseleave', () => {
+            if (!playing) musicPlayer.classList.remove('expanded');
+        });
+
+        musicBtn.addEventListener('click', () => {
+            if (!ytReady) return;
+            if (!playing) {
+                ytPlayer.playVideo();
+                musicIcon.className = 'fa-solid fa-pause';
+                musicBtn.classList.add('playing');
+                musicPlayer.classList.add('expanded');
+                playing = true;
+            } else {
+                ytPlayer.pauseVideo();
+                musicIcon.className = 'fa-solid fa-play';
+                musicBtn.classList.remove('playing');
+                playing = false;
+            }
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            const v = parseInt(e.target.value);
+            volDisplay.textContent = v;
+            if (ytReady) ytPlayer.setVolume(v);
+
+            if (v === 0) volIcon.className = 'fa-solid fa-volume-xmark vol-icon';
+            else if (v < 40) volIcon.className = 'fa-solid fa-volume-low vol-icon';
+            else volIcon.className = 'fa-solid fa-volume-high vol-icon';
+        });
+    </script>
+
+</body>
+</html>
